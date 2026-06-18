@@ -3,105 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>เว็บจดการบ้าน</title>
+<title>สร้างตัวการ์ตูนของคุณ</title>
+
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        max-width: 600px;
-        margin: 30px auto;
-        padding: 20px;
-        background: #f4f4f4;
-    }
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f5f5f5;
+    padding:20px;
+}
 
-    h1 {
-        text-align: center;
-        color: #333;
-    }
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
 
-    .input-group {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 20px;
-    }
+.avatar{
+    position:relative;
+    width:220px;
+    height:320px;
+    margin:20px auto;
+}
 
-    input {
-        flex: 1;
-        padding: 10px;
-    }
+.head{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#f4c27a;
+    position:absolute;
+    top:30px;
+    left:50px;
+    z-index:2;
+}
 
-    button {
-        padding: 10px 15px;
-        cursor: pointer;
-        background: #4CAF50;
-        color: white;
-        border: none;
-        border-radius: 5px;
-    }
+.hair{
+    width:130px;
+    height:70px;
+    border-radius:70px 70px 20px 20px;
+    background:black;
+    position:absolute;
+    top:15px;
+    left:45px;
+    z-index:3;
+}
 
-    ul {
-        list-style: none;
-        padding: 0;
-    }
+.body{
+    width:140px;
+    height:130px;
+    background:#3498db;
+    position:absolute;
+    top:135px;
+    left:40px;
+    border-radius:20px;
+}
 
-    li {
-        background: white;
-        padding: 10px;
-        margin-bottom: 10px;
-        border-radius: 5px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
+.eye{
+    width:10px;
+    height:10px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:80px;
+    z-index:4;
+}
 
-    .done {
-        text-decoration: line-through;
-        color: gray;
-    }
+.eye.left{ left:85px; }
+.eye.right{ left:125px; }
 
-    .delete {
-        background: red;
-    }
+select{
+    padding:8px;
+    margin:10px;
+}
 </style>
 </head>
 <body>
 
-<h1>📚 เว็บจดการบ้าน</h1>
+<div class="container">
+    <h2>🎨 สร้างตัวการ์ตูนของคุณ</h2>
 
-<div class="input-group">
-    <input type="text" id="homeworkInput" placeholder="พิมพ์การบ้าน...">
-    <button onclick="addHomework()">เพิ่ม</button>
+    <div class="avatar">
+        <div class="hair" id="hair"></div>
+        <div class="head" id="head"></div>
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="body" id="body"></div>
+    </div>
+
+    <h3>ปรับแต่งตัวละคร</h3>
+
+    <label>สีผิว</label><br>
+    <select id="skinColor">
+        <option value="#f4c27a">ผิวกลาง</option>
+        <option value="#ffe0bd">ผิวขาว</option>
+        <option value="#c68642">ผิวแทน</option>
+        <option value="#8d5524">ผิวเข้ม</option>
+    </select>
+
+    <br>
+
+    <label>สีผม</label><br>
+    <select id="hairColor">
+        <option value="black">ดำ</option>
+        <option value="brown">น้ำตาล</option>
+        <option value="gold">ทอง</option>
+        <option value="red">แดง</option>
+    </select>
+
+    <br>
+
+    <label>สีเสื้อ</label><br>
+    <select id="shirtColor">
+        <option value="#3498db">น้ำเงิน</option>
+        <option value="#e74c3c">แดง</option>
+        <option value="#2ecc71">เขียว</option>
+        <option value="#9b59b6">ม่วง</option>
+    </select>
+
 </div>
 
-<ul id="homeworkList"></ul>
-
 <script>
-function addHomework() {
-    const input = document.getElementById("homeworkInput");
-    const text = input.value.trim();
+const head = document.getElementById("head");
+const hair = document.getElementById("hair");
+const body = document.getElementById("body");
 
-    if (text === "") return;
+document.getElementById("skinColor").addEventListener("change", e=>{
+    head.style.background = e.target.value;
+});
 
-    const li = document.createElement("li");
+document.getElementById("hairColor").addEventListener("change", e=>{
+    hair.style.background = e.target.value;
+});
 
-    const span = document.createElement("span");
-    span.textContent = text;
-
-    span.onclick = () => {
-        span.classList.toggle("done");
-    };
-
-    const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "ลบ";
-    deleteBtn.className = "delete";
-    deleteBtn.onclick = () => li.remove();
-
-    li.appendChild(span);
-    li.appendChild(deleteBtn);
-
-    document.getElementById("homeworkList").appendChild(li);
-
-    input.value = "";
-}
+document.getElementById("shirtColor").addEventListener("change", e=>{
+    body.style.background = e.target.value;
+});
 </script>
 
 </body>
